@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحّح | منصة فصاحة مثقف للأخطاء اللغوية الشائعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6e8efb;
+            --secondary: #a777e3;
+            --correct: #2ed573;
+            --wrong: #ff4757;
+            --bg-color: #f4f7fe;
+            --text-main: #2f3542;
+            --text-light: #747d8c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 20px rgba(110, 142, 251, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: -4.5rem auto 3rem auto;
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background: transparent;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--correct);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .words-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #dfe4ea;
+        }
+
+        .wrong-word {
+            color: var(--wrong);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: line-through;
+        }
+
+        .correct-word {
+            color: var(--correct);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .reason {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>صحّح</h1>
+        <p>منصتك دليلك للكتابة العربية الصحيحة بأسلوب احترافي وجميل</p>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن كلمة لتصحيحها...">
+        </div>
+
+        <div class="cards-grid" id="cardsContainer">
+            </div>
+    </div>
+
+    <footer>
+        <p>تم التصميم بحب للغة العربية ❤️</p>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الكلمات (يمكنك إضافة المزيد هنا بسهولة)
+        const dictionary = [
+            { wrong: "إنشاء الله", correct: "إن شاء الله", reason: "لأن 'إنشاء' تعني البناء والصنع، أما 'إن شاء' فتعني إذا أراد." },
+            { wrong: "مبروك", correct: "مُبارك", reason: "'مبروك' مأخوذة من برك الجمل، والصواب 'مبارك' التي تعني الدعاء بالبركة." },
+            { wrong: "المدراء", correct: "المديرون", reason: "جمع 'مدير' هو 'مديرون' في حالة الرفع، و'مديرين' في النصب والجر، ولا تُجمع على 'مدراء'." },
+            { wrong: "إستعمال", correct: "استعمال", reason: "همزتها همزة وصل وليست قطع، لأنها مصدر لفعل سداسي (استعمل)." },
+            { wrong: "أنتي", correct: "أنتِ", reason: "الضمير المؤنث يُكتب بكسرة تحت التاء وليس بالياء." },
+            { wrong: "اللهم صلي", correct: "اللهم صلِّ", reason: "فعل الأمر يُبنى على حذف حرف العلة، لذا تُحذف الياء ويُكتفى بالكسرة." },
+            { wrong: "نفس الشئ", correct: "نفس الشيء", reason: "الهمزة المتطرفة تُكتب على السطر إذا سُبقت بحرف ساكن (الياء ساكنة هنا)." },
+            { wrong: "إمتحان", correct: "امتحان", reason: "همزة وصل لأنها مصدر لفعل خماسي (امتحن)." }
+        ];
+
+        const container = document.getElementById('cardsContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        // دالة لعرض البطاقات
+        function displayCards(data) {
+            container.innerHTML = '';
+            
+            if(data.length === 0) {
+                container.innerHTML = '<div class="no-results">لم يتم العثور على الكلمة. حاول بكلمة أخرى!</div>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="words-container">
+                        <div class="wrong-word">✗ ${item.wrong}</div>
+                        <div class="correct-word">✓ ${item.correct}</div>
+                    </div>
+                    <div class="reason"><strong>السبب:</strong> ${item.reason}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // عرض كل البطاقات عند فتح الصفحة
+        displayCards(dictionary);
+
+        // وظيفة البحث
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredData = dictionary.filter(item => 
+                item.wrong.includes(searchTerm) || 
+                item.correct.includes(searchTerm) ||
+                item.reason.includes(searchTerm)
+            );
+            displayCards(filteredData);
+        });
+    </script>
+</body>
+</html>
